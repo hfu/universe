@@ -29,8 +29,17 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - authority: この kcaim の作り手(hfu)の指定。第1版の対象は hfu が挙げた。
 - as_of: 2026-10-31
 - 規則: 「小都市・小集落」は人口の閾値でなく、**hfu が指定した一覧**で定める。閾値は決めない(`/open-questions/size-threshold`)。
-- 単位は固定しない。基礎自治体にするか集落にするかは決めきれないと hfu が述べ、紋別と静内を、その好例としてあえて扱うと指定した。そこで、すべての `/places/*` に `unit:` を持たせる。値は次のいずれか: `現自治体` / `旧自治体` / `旧村・地区`(集落・字の層は `/hypotheses/settlement-loss-patterns` が扱う)。単位の違うオブジェクトの数値は、そのまま比べない(`/hypotheses/unit-of-analysis`)。
-- 一覧の注意: 「静内」は 2006-03-31 に三石町と合併した旧町名(`/places/shizunai`)。「紋別」は同じ表記が複数の場所を指す(`/hypotheses/name-is-not-a-unit`)。hfu の「伊達(紋別)」が何を指すかは未確定である(`/open-questions/date-monbetsu-reference`)。
+- 単位は固定しない。基礎自治体にするか集落にするかは決めきれないと hfu が述べ、紋別と静内を、その好例としてあえて扱うと指定し、のちに「紋別」は伊達を指すと決めた(`/authorities/date-reference`)。そこで、すべての `/places/*` に `unit:` を持たせる。値は次のいずれか: `現自治体` / `旧自治体` / `旧村・地区`(集落・字の層は `/hypotheses/settlement-loss-patterns` が扱う)。単位の違うオブジェクトの数値は、そのまま比べない(`/hypotheses/unit-of-analysis`)。
+- 一覧の注意: 「静内」は 2006-03-31 に三石町と合併した旧町名(`/places/shizunai`)。「紋別」は同じ表記が複数の場所を指す(`/hypotheses/name-is-not-a-unit`)。hfu の「伊達(紋別)」は伊達(伊達市)を指し、紋別市は対象外である(`/authorities/date-reference`)。
+
+# /authorities/date-reference
+- status: normative
+- authority: hfu の指定(2026-10-31、チャットでの決定)
+- as_of: 2026-10-31
+- 決定: hfu が挙げた「伊達(紋別)」の対象は、伊達(`/places/date`)である。オホーツク側の紋別市は対象に含めない(`/places/monbetsu-city` は作らない)。
+- 経緯: 第1版は旧紋鼈村と読んで取り込み、のち候補を A(伊達市全体=1869 年の集団移住で開かれた入植地)、B(旧紋鼈村)、C(紋別市)として未確定に戻した。hfu が「対象は紋別ではなくて伊達」と決め、C が外れた。
+- 運用: 主な単位は `/places/date`(現自治体)で、独特さは成り立ち(集団移住)に置く。旧紋鼈村(`/places/date-monbetsu`、unit: 旧村・地区)は伊達の内側の層として残し、別の対象としては扱わない。「紋別」の表記が複数の場所を指すことは `/hypotheses/name-is-not-a-unit` に残す。
+- 未区別: 決定が A だけを意味するか、B の層も含むかは、hfu の言葉からは区別していない。この kcaim は両方の層を持つ。
 
 # /overview/structure
 - status: normative
@@ -106,7 +115,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - license: wp-shimamaki と同じ
 - fetched_at: 2026-10-31
 - ingest: 一部取り込み
-- notes: 要約ツールは本文の先頭 100,000 字(全体は約 153,000 字)しか読んでいない。後半は未読。
+- notes: 要約ツールは本文の先頭 100,000 字(全体は約 153,000 字)しか読んでいない。のちに原文(wikitext)で、概要・地名の由来・消滅集落・気候・沿革・姉妹都市の記述を読み、その部分は `/places/date` で `verified` とした。人口の表(テンプレート)と、後半の施設・企業などの節は未取り込み。
 
 # /sources/wp-mori
 - status: stated
@@ -251,6 +260,12 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 呼称: 伊達で「北の湘南」と言われる、という言い方がある(`stated`、`/sources/hokkaido-np-date-series`)。市の公式な呼称かは未確認(`/open-questions/date-nickname`)。
 - 過疎の指定: ページに記述なし。
 - 集落の層: 2015 年国勢調査で人口 0 人の集落は、清原町・清陵町・大平町。(`verified`)
+- 対象の確定: hfu の「伊達(紋別)」はこの伊達を指す(`/authorities/date-reference`)。
+- 開拓の初期(`verified`、原文の沿革): 1869 年に伊達邦成が有珠郡の支配を命じられ、開拓役所と支配所を設置。1880 年に内務省の紋鼈製糖所、1883 年に製藍会社、1887 年に紋鼈製糖会社(官立製糖所の民営移管)。1925 年の町制施行の年に伊達紋別駅が開設。藍と製糖が産業の初期にあったことは読めるが、現在の産業との関係は出典に書かれていない。
+- 噴火(`verified`、原文の沿革): 有珠山の噴火が 1663・1977・2000 年に記され、1977 年と 2000 年は災害救助法の適用、1978 年は特定激甚災害の指定が併記される。噴火が人口や産業に与えた影響は、取得した範囲では書かれていない。
+- 気候(`verified`、原文): 伊達をケッペンの気候区分で西岸海洋性気候(Cfb)とし、年平均気温は 8.9℃、市域全体が豪雪地帯(旧大滝村は特別豪雪地帯)と記す。一方、農業の節には「温暖な気候」で多品種の野菜を生産するとある。「北の湘南」の語と気候の関係は、出典に書かれていない。
+- 姉妹都市(`verified`、原文の沿革): 宮城県亘理町(1981 年)、福島県新地町(1982 年)、宮城県山元町(1988 年)と「ふるさと姉妹都市」、宮城県柴田町と「歴史友好都市」(1988 年)。入植元との関係かは出典に書かれていない。
+- 合併の記述の不一致(`verified`、原文どうし): 概要は 2005 年 3 月に大滝村と合併としているが、沿革は 2006 年に編入合併とする。この kcaim は 2006 年を採るが、確定していない(`/open-questions/primary-source-recheck`)。合併の結果、市域は壮瞥町を挟んで分かれる(飛び地合併)。
 
 # /places/mori
 - status: stated
@@ -378,7 +393,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 読み方(`derived`、derives_from: 上の沿革の各項目): 開拓使の出張所や戸長役場が置かれた所であり、伊達村の成立(1900 年)より前の、この地域の行政の中心だったと読める。出典は「中心だった」とは書いていない。
 - 単位の意味: 現在の自治体としては存在せず、1930 年の字名改正の対照表に、大字の西紋鼈村・東紋鼈村の旧小字が新しい字町に割り振られた記録がある(`wp-date` の字名改正対照表)。旧村名は駅名・山名・表記に残る。人口などの数値は、この単位では取得していない。
 - 同名の他の場所: `/hypotheses/name-is-not-a-unit`。
-- 位置づけ: 第1版の仮置き。hfu の指す対象が旧紋鼈村とは限らない(`/open-questions/date-monbetsu-reference`)。
+- 位置づけ: 伊達の内側の層(`/authorities/date-reference`)。別の対象としては扱わない。
 # /hypotheses/decline-pathways
 - status: derived
 - derives_from: /places/mikasa, /places/haboro, /places/rumoi, /places/matsumae, /places/date, /places/shinhidaka, /places/urakawa
@@ -480,11 +495,11 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /acceptance-tests/date-monbetsu-meaning
 - query: 「伊達(紋別)」は何を指すか。
 - scope: 範囲内
-- expected: 断定しない。候補は、伊達市全体(集団移住の入植地)、伊達市の旧紋鼈村、紋別市の 3 つ(`/open-questions/date-monbetsu-reference`)。旧紋鼈村について言えること: 現在は「紋別」の表記が使われる。伊達紋別駅(室蘭本線、伊達市山下町、1925-08-20 開業)や紋別岳の名に残る。1872 年に開拓使の出張所、1879 年に戸長役場、1880 年に製糖所が置かれ、1900 年に伊達村に合わさった。オホーツク側の紋別市とは別の場所で、「紋別」という表記は他にも指す先がある。どれを意図したかは、依頼者に確かめる。
-- requires: /places/date-monbetsu, /hypotheses/name-is-not-a-unit
-- result: partial
-- result_by: 作成者の自己実行
-- missing_source_limit: 紋別市の基礎事実、旧紋鼈村の人口、依頼の意図。
+- expected: 伊達(伊達市、`/places/date`)。紋別市ではない(hfu の決定、`/authorities/date-reference`)。独特さは成り立ちにある: 1869 年に伊達邦成が有珠郡の支配を命じられ、宮城県から亘理伊達氏が集団で移住したのが市の礎で、市名は伊達氏に由来する。「紋別」の表記は市の内側に残る(旧紋鼈村。伊達紋別駅、紋別岳)。
+- requires: /authorities/date-reference, /places/date, /places/date-monbetsu, /hypotheses/name-is-not-a-unit
+- result: pass
+- result_by: 作成者の自己実行(hfu の決定に従った答え。決定の前は partial だった)
+- missing_source_limit: 旧紋鼈村の人口。
 
 # /acceptance-tests/monbetsu-referents
 - query: 「紋別」と書かれた地名は、道内でどんな場所を指しうるか。
@@ -559,19 +574,10 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - result_by: 作成者の自己実行
 - missing_ingest: 余市町のページの沿革の節、町史・資料館の資料。
 
-# /open-questions/date-monbetsu-reference
-- status: open
-- as_of: 2026-10-31
-- 問い: hfu が挙げた「伊達(紋別)」は何を指すか。候補は 3 つで、まだ決めない。
-  - A. 伊達市全体を、1869 年の集団移住で開かれた入植地として見る読み。hfu は「独特の歴史を持つ集落」と述べた。取得した出典では、市名が伊達氏に由来し(アイヌ語由来の多い北海道の自治体名の中では例外と記される)、宮城県からの集団移住が市の礎と記される(`/places/date`)。この読みなら、単位は旧紋鼈村でなく現自治体の伊達市(`/places/date`)で、独特さは成り立ちにある。
-  - B. 伊達市の旧紋鼈村(`/places/date-monbetsu`)。「紋別」の表記が駅名などに残る。第1版に取り込んだが、仮置き。
-  - C. オホーツク側の紋別市。曖昧さ回避ページで存在を知っただけで、基礎事実は未取得。
-- 補足: hfu は当初「北海道の湘南」、のちに「北の湘南」と述べ、後者は公式の言葉のはずだとした。「北海道の湘南」は取得したページに見当たらなかった。「北の湘南」は、北海道新聞の連載の題・見出しに伊達と結びついて現れる(`/sources/hokkaido-np-date-series`)が、市の公式な呼称かは未確認(`/open-questions/date-nickname`)。温暖な気候で雪が少ないという趣旨の記述は、伊達市のウィキペディアのページにある。
-
 # /open-questions/date-nickname
 - status: open
 - as_of: 2026-10-31
-- 問い: 「北の湘南」は伊達市の公式な呼称か。分かっていること: (1)hfu の発言(公式の言葉のはず)。(2)北海道新聞の連載(前市長による回想)の題と見出しに「『北の湘南』に思い寄せ」があり、2025-02-13 付の回(⑰)で伊達の移住策の話題と並ぶ(`/sources/hokkaido-np-date-series`)。(3)伊達市の公式サイトのトップページ(2026-10-31 取得)には、この語は見当たらなかった。(4)「北海道の湘南」という形は、取得した範囲のどこにも見当たらない。
+- 問い: 「北の湘南」は伊達市の公式な呼称か。分かっていること: (1)hfu の発言(公式の言葉のはず)。(2)北海道新聞の連載(前市長による回想)の題と見出しに「『北の湘南』に思い寄せ」があり、2025-02-13 付の回(⑰)で伊達の移住策の話題と並ぶ(`/sources/hokkaido-np-date-series`)。(3)伊達市の公式サイトのトップページ(2026-10-31 取得)には、この語は見当たらなかった。(4)「北海道の湘南」という形は、取得した範囲のどこにも見当たらない。(5)伊達市のウィキペディアのページに、市内のサッカースクール名として「NSS北湘南サッカースクール」が出る。語が土地で使われている弱い痕跡だが、市の呼称を示すものではない(`stated`)。
 - 確かめ方: 市の観光・移住の公式資料、総合計画、観光協会の資料で、この語が市の呼称として使われているかを調べる。確かめるまで、公式の呼称とは書かない。「伊達で『北の湘南』という言い方がされる」までは書ける(`stated`)。
 
 # /open-questions/monbetsu-etymology
@@ -586,7 +592,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /open-questions/primary-source-recheck
 - status: open
 - as_of: 2026-10-31
-- 問い: 人口・面積などの数値は要約ツール経由の二次資料の値である。国勢調査(総務省統計局)の小地域・市町村別の値と、各自治体の公式ページで照合する。照合するまで `stated` のままとし、数値の転用は避ける。
+- 問い: 人口・面積などの数値は要約ツール経由の二次資料の値である。国勢調査(総務省統計局)の小地域・市町村別の値と、各自治体の公式ページで照合する。照合するまで `stated` のままとし、数値の転用は避ける。伊達の大滝村との合併年(2005 年か 2006 年か。同じページの概要と沿革で食い違う)も、ここで確かめる。
 
 # /open-questions/hidaka-line-end-date
 - status: open
@@ -619,7 +625,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /system-record/self-run-log
 - status: stated
 - as_of: 2026-10-31
-- 結果(13 件): pass 6 / partial 4 / fail 2 / volatile 1。確認: `grep '^- result: ' kcaim/hokkaido-small-towns.md | sort | uniq -c`
+- 結果(13 件): pass 7 / partial 3 / fail 2 / volatile 1。確認: `grep '^- result: ' kcaim/hokkaido-small-towns.md | sort | uniq -c`
 - 偏り: 作成者が自分で出題し自分で採点した。fail の 2 件のうち 1 件(`compare-with-hokkaido-city-layer`)は、答えられないことを意図して確かめたもの。もう 1 件(`yoichi-herring`)は取り込み漏れ。`shizunai-vs-shinhidaka-population` は、答えないことが正解のテスト。
 - 盲検: 未実施。
 
