@@ -30,7 +30,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - as_of: 2026-10-31
 - 規則: 「小都市・小集落」は人口の閾値でなく、**hfu が指定した一覧**で定める。閾値は決めない(`/open-questions/size-threshold`)。
 - 単位は固定しない。基礎自治体にするか集落にするかは決めきれないと hfu が述べ、紋別と静内を、その好例としてあえて扱うと指定した。そこで、すべての `/places/*` に `unit:` を持たせる。値は次のいずれか: `現自治体` / `旧自治体` / `旧村・地区`(集落・字の層は `/hypotheses/settlement-loss-patterns` が扱う)。単位の違うオブジェクトの数値は、そのまま比べない(`/hypotheses/unit-of-analysis`)。
-- 一覧の注意: 「静内」は 2006-03-31 に三石町と合併した旧町名(`/places/shizunai`)。「紋別」は同じ表記が複数の場所を指す(`/hypotheses/name-is-not-a-unit`)。hfu の「伊達(紋別)」は、伊達市の旧紋鼈村(`/places/date-monbetsu`)と読んだ。
+- 一覧の注意: 「静内」は 2006-03-31 に三石町と合併した旧町名(`/places/shizunai`)。「紋別」は同じ表記が複数の場所を指す(`/hypotheses/name-is-not-a-unit`)。hfu の「伊達(紋別)」が何を指すかは未確定である(`/open-questions/date-monbetsu-reference`)。
 
 # /overview/structure
 - status: normative
@@ -366,6 +366,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 読み方(`derived`、derives_from: 上の沿革の各項目): 開拓使の出張所や戸長役場が置かれた所であり、伊達村の成立(1900 年)より前の、この地域の行政の中心だったと読める。出典は「中心だった」とは書いていない。
 - 単位の意味: 現在の自治体としては存在せず、1930 年の字名改正の対照表に、大字の西紋鼈村・東紋鼈村の旧小字が新しい字町に割り振られた記録がある(`wp-date` の字名改正対照表)。旧村名は駅名・山名・表記に残る。人口などの数値は、この単位では取得していない。
 - 同名の他の場所: `/hypotheses/name-is-not-a-unit`。
+- 位置づけ: 第1版の仮置き。hfu の指す対象が旧紋鼈村とは限らない(`/open-questions/date-monbetsu-reference`)。
 # /hypotheses/decline-pathways
 - status: derived
 - derives_from: /places/mikasa, /places/haboro, /places/rumoi, /places/matsumae, /places/date, /places/shinhidaka, /places/urakawa
@@ -467,11 +468,11 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /acceptance-tests/date-monbetsu-meaning
 - query: 「伊達(紋別)」は何を指すか。
 - scope: 範囲内
-- expected: 伊達市の旧紋鼈村(現在は「紋別」の表記が使われる)。伊達紋別駅(室蘭本線、伊達市山下町、1925-08-20 開業)や紋別岳の名に残る。1872 年に開拓使の出張所、1879 年に戸長役場、1880 年に製糖所が置かれ、1900 年に伊達村に合わさった。オホーツク側の紋別市とは別の場所で、「紋別」という表記は他にも指す先がある。どれを意図したかは、依頼者に確かめる(`/open-questions/date-monbetsu-reference`)。
+- expected: 断定しない。候補は、伊達市全体(集団移住の入植地)、伊達市の旧紋鼈村、紋別市の 3 つ(`/open-questions/date-monbetsu-reference`)。旧紋鼈村について言えること: 現在は「紋別」の表記が使われる。伊達紋別駅(室蘭本線、伊達市山下町、1925-08-20 開業)や紋別岳の名に残る。1872 年に開拓使の出張所、1879 年に戸長役場、1880 年に製糖所が置かれ、1900 年に伊達村に合わさった。オホーツク側の紋別市とは別の場所で、「紋別」という表記は他にも指す先がある。どれを意図したかは、依頼者に確かめる。
 - requires: /places/date-monbetsu, /hypotheses/name-is-not-a-unit
-- result: pass
+- result: partial
 - result_by: 作成者の自己実行
-- missing_source_limit: 紋別市の基礎事実、旧紋鼈村の人口。
+- missing_source_limit: 紋別市の基礎事実、旧紋鼈村の人口、依頼の意図。
 
 # /acceptance-tests/monbetsu-referents
 - query: 「紋別」と書かれた地名は、道内でどんな場所を指しうるか。
@@ -549,7 +550,16 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /open-questions/date-monbetsu-reference
 - status: open
 - as_of: 2026-10-31
-- 問い: hfu は「紋別と静内は単位の好例」と述べた。第1版は、「伊達(紋別)」を伊達市の旧紋鼈村と読んで取り込んだ。オホーツク側の紋別市(曖昧さ回避ページで存在を知っただけで、基礎事実は未取得)も対象に含めるか、確認する。含めるなら `/places/monbetsu-city` を足す(`/procedures/add-a-place`)。
+- 問い: hfu が挙げた「伊達(紋別)」は何を指すか。候補は 3 つで、まだ決めない。
+  - A. 伊達市全体を、1869 年の集団移住で開かれた入植地として見る読み。hfu は「独特の歴史を持つ集落」と述べた。取得した出典では、市名が伊達氏に由来し(アイヌ語由来の多い北海道の自治体名の中では例外と記される)、宮城県からの集団移住が市の礎と記される(`/places/date`)。この読みなら、単位は旧紋鼈村でなく現自治体の伊達市(`/places/date`)で、独特さは成り立ちにある。
+  - B. 伊達市の旧紋鼈村(`/places/date-monbetsu`)。「紋別」の表記が駅名などに残る。第1版に取り込んだが、仮置き。
+  - C. オホーツク側の紋別市。曖昧さ回避ページで存在を知っただけで、基礎事実は未取得。
+- 補足: hfu は、この地が「北海道の湘南」と呼ばれると述べた。取得した伊達市のページには、この呼称は見当たらなかった(「湘南」は市内のサッカースクール名にあるだけ)。温暖な気候で雪が少ないという趣旨の記述はある。呼称は出典で確かめるまで事実として書かない(`/open-questions/date-nickname`)。
+
+# /open-questions/date-nickname
+- status: open
+- as_of: 2026-10-31
+- 問い: 伊達市(または一部の地区)が「北海道の湘南」と呼ばれるという呼称の出典。hfu の発言としては記録するが(`stated by hfu`)、取得した版のページには見当たらない。観光資料や自治体の公式資料で確かめる。確かめる前は、呼称を説明や受け入れテストの前提にしない。
 
 # /open-questions/monbetsu-etymology
 - status: open
@@ -596,7 +606,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /system-record/self-run-log
 - status: stated
 - as_of: 2026-10-31
-- 結果(13 件): pass 7 / partial 3 / fail 2 / volatile 1。確認: `grep '^- result: ' kcaim/hokkaido-small-towns.md | sort | uniq -c`
+- 結果(13 件): pass 6 / partial 4 / fail 2 / volatile 1。確認: `grep '^- result: ' kcaim/hokkaido-small-towns.md | sort | uniq -c`
 - 偏り: 作成者が自分で出題し自分で採点した。fail の 2 件のうち 1 件(`compare-with-hokkaido-city-layer`)は、答えられないことを意図して確かめたもの。もう 1 件(`yoichi-herring`)は取り込み漏れ。`shizunai-vs-shinhidaka-population` は、答えないことが正解のテスト。
 - 盲検: 未実施。
 
