@@ -7,7 +7,7 @@ maintainer: hfu
 publication: public
 license: CC0-1.0
 maintenance_tier: best-effort
-scope: 北海道の、稚内・根室・網走の層よりさらに小さな市町村と、その中の集落について、人口・産業・交通・成り立ちの事実と、比較のための解釈を、出典つきで分けて答える。第1版は島牧・余市・士別・伊達・森・松前・静内(現・新ひだか町)・浦河・三笠・留萌・羽幌の 11 か所。
+scope: 北海道の、稚内・根室・網走の層よりさらに小さな市町村と、その中の集落について、人口・産業・交通・成り立ちの事実と、比較のための解釈を、出典つきで分けて答える。単位は現在の自治体、旧自治体・旧村・地区、集落・字の層を区別する。第1版は島牧・余市・士別・伊達・森・松前・新ひだか(静内を含む)・浦河・三笠・留萌・羽幌の 11 自治体と、単位の問題の好例として紋別(伊達市の旧紋鼈村)と静内(旧静内町)の 2 つ。
 disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・北海道・国の公式見解ではない。数値は二次資料(ウィキペディア日本語版)経由で、国勢調査など一次資料との照合は未了。
 ---
 
@@ -16,7 +16,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 作成日: 2026-10-31
 - 作成方法: AI(Claude)が、hfu の依頼に基づき、2026-10-31 に取得した公開ページを読んで下書きした。人による内容確認は未了。
 - 別宇宙である理由: `hokkaido`(別のエージェントが作った北海道全体の kcaim)は第37章で 10 都市を比べるが、その層より小さい市町村と集落は覆っていない。覆う範囲と更新の速さが違うので、別のファイルに分けた(`/relationships/to-hokkaido`)。
-- 境界づけ(範囲内): 一覧にある市町村の基礎事実(振興局・面積・人口・産業・交通・成り立ち)と、消滅集落など集落の層、市町村どうしの比較の解釈。
+- 境界づけ(範囲内): 一覧にある市町村と、その内側の旧自治体・旧村・地区の基礎事実(振興局・面積・人口・産業・交通・成り立ち)と、消滅集落など集落の層、市町村どうしの比較の解釈。
 - 範囲外: ①一覧にない市町村(拾い方は `/procedures/add-a-place`)。②将来の人口推計や政策の提案。③各地の個人・企業の情報。
 - 機微情報: 含まない。個人名は書かない(歴史上の人物名は 1 件だけ、出典に基づく成り立ちの説明に必要な範囲で書いた)。連絡先は書かない。
 - 状態の語彙: `verified`(固定した出典の版にその記述があることを原文で確かめた)/ `stated`(出典の主張。要約ツール経由で読み、原文との照合は未了)/ `derived`(この kcaim の作り手の解釈。`derives_from:` 必須)/ `normative` / `volatile`(`freshness:` 必須)/ `open`。
@@ -26,10 +26,11 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /authorities/scope-definition
 - status: normative
-- authority: この kcaim の作り手(hfu)の指定。第1版の対象 11 か所は hfu が挙げた。
+- authority: この kcaim の作り手(hfu)の指定。第1版の対象は hfu が挙げた。
 - as_of: 2026-10-31
-- 規則: 「小都市・小集落」は人口の閾値でなく、**hfu が指定した一覧**で定める。閾値は決めない(`/open-questions/size-threshold`)。単位は現在の市町村と、その中の集落(字・地区)の 2 層。
-- 一覧の注意: 「静内」は 2006-03-31 に三石町と合併して新ひだか町になった旧町名である。この kcaim では現在の自治体である新ひだか町を単位に置き、静内は町内の地区として扱う(`/places/shinhidaka`)。「伊達(紋別)」の指す対象は確認が必要である(`/open-questions/date-monbetsu-reference`)。
+- 規則: 「小都市・小集落」は人口の閾値でなく、**hfu が指定した一覧**で定める。閾値は決めない(`/open-questions/size-threshold`)。
+- 単位は固定しない。基礎自治体にするか集落にするかは決めきれないと hfu が述べ、紋別と静内を、その好例としてあえて扱うと指定した。そこで、すべての `/places/*` に `unit:` を持たせる。値は次のいずれか: `現自治体` / `旧自治体` / `旧村・地区`(集落・字の層は `/hypotheses/settlement-loss-patterns` が扱う)。単位の違うオブジェクトの数値は、そのまま比べない(`/hypotheses/unit-of-analysis`)。
+- 一覧の注意: 「静内」は 2006-03-31 に三石町と合併した旧町名(`/places/shizunai`)。「紋別」は同じ表記が複数の場所を指す(`/hypotheses/name-is-not-a-unit`)。hfu の「伊達(紋別)」は、伊達市の旧紋鼈村(`/places/date-monbetsu`)と読んだ。
 
 # /overview/structure
 - status: normative
@@ -41,7 +42,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
   3. `/hypotheses/*` — 複数の場所を比べた解釈(`derived`)。必ず反証の条件を持つ。
   4. `/acceptance-tests/*` — 範囲内の問いと期待。
   5. `/open-questions/*`、`/inventory/*`、`/procedures/*` — 未了と、場所の足し方。
-- 層(縮尺): 市町村 → 集落。第1版は市町村の層に厚みがあり、集落の層は「2015 年国勢調査で人口 0 人の集落」の一覧だけを取り込んだ(`/hypotheses/settlement-loss-patterns`)。
+- 層(縮尺): 現自治体 → 旧自治体・旧村・地区 → 集落・字。層の境は固定せず、各オブジェクトの `unit:` で示す(`/authorities/scope-definition`)。第1版は現自治体の層に厚みがあり、旧自治体・旧村・地区は静内と紋別の 2 件、集落の層は「2015 年国勢調査で人口 0 人の集落」の一覧だけを取り込んだ(`/hypotheses/settlement-loss-patterns`)。
 - 設計の理由: 小さな場所ほど個別の資料が少ないので、(1)場所ごとに独立して足せること、(2)比較の解釈は事実から分けて壊れやすさを見せること、を優先した。
 
 # /relationships/to-hokkaido
@@ -155,8 +156,35 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - fetched_at: 2026-10-31
 - ingest: 一部取り込み
 
+# /sources/wp-shizunai-town
+- status: verified
+- title: 静内町(ウィキペディア日本語版)
+- url: https://ja.wikipedia.org/wiki/静内町
+- license: wp-shimamaki と同じ
+- fetched_at: 2026-10-31
+- ingest: 一部取り込み
+- notes: wikitext の原文を読んだ。基礎情報、沿革、合併の経緯を取り込んだ。字名改正の対照表は未取り込み。
+
+# /sources/wp-monbetsu-disambiguation
+- status: verified
+- title: 紋別(ウィキペディア日本語版の曖昧さ回避ページ)
+- url: https://ja.wikipedia.org/wiki/紋別
+- license: wp-shimamaki と同じ
+- fetched_at: 2026-10-31
+- ingest: 取り込み済み
+- notes: wikitext の原文を読んだ。短いページで、全体を読んだ。紋別市のページ自体は読んでいない(存在と所属を、この曖昧さ回避ページで知っただけ)。
+
+# /sources/wp-date-monbetsu-station
+- status: verified
+- title: 伊達紋別駅(ウィキペディア日本語版)
+- url: https://ja.wikipedia.org/wiki/伊達紋別駅
+- license: wp-shimamaki と同じ
+- fetched_at: 2026-10-31
+- ingest: 一部取り込み
+- notes: wikitext の原文から、所在地と開業日だけを読んだ。
 # /places/shimamaki
 - status: stated
+- unit: 現自治体
 - source: wp-shimamaki
 - as_of: 2026-10-31
 - 区分: 村(後志総合振興局、島牧郡)
@@ -170,6 +198,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/yoichi
 - status: stated
+- unit: 現自治体
 - source: wp-yoichi
 - as_of: 2026-10-31
 - 区分: 町(後志総合振興局)
@@ -183,6 +212,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/shibetsu
 - status: stated
+- unit: 現自治体
 - source: wp-shibetsu
 - as_of: 2026-10-31
 - 区分: 市(上川総合振興局)
@@ -196,6 +226,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/date
 - status: stated
+- unit: 現自治体
 - source: wp-date
 - as_of: 2026-10-31
 - 区分: 市(胆振総合振興局、西いぶり地域)
@@ -204,13 +235,14 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 産業: 農業、水産業、福祉関連。藍の生産も挙げられる。
 - 交通: 室蘭本線(中心駅は伊達紋別駅)。胆振線は 1986 年に廃止。道央自動車道。(胆振線の廃止は `verified`)
 - 成り立ち: 1869 年に伊達邦成が明治政府から有珠郡の支配を命じられ、宮城県から亘理伊達氏が集団で移住したのが基礎と記される(`verified`:原文にこの記述がある)。
-- 「紋鼈」の扱い: 旧地名として現れる。1871 年の有珠郡の 5 村の一つ、1872 年に開拓使の出張所、1882 年に東紋鼈村と西紋鼈村に分かれ、1900 年に複数の村と合わせて「伊達村」になった。市の旧名としては扱われていない(要約ツールの読み。原文の照合は未了)。
+- 「紋鼈」の扱い(旧村としての詳細は `/places/date-monbetsu`): 旧地名として現れる。1871 年の有珠郡の 5 村の一つ、1872 年に開拓使の出張所、1882 年に東紋鼈村と西紋鼈村に分かれ、1900 年に複数の村と合わせて「伊達村」になった。市の旧名としては扱われていない(要約ツールの読み。原文の照合は未了)。
 - 町・市制: 1925 年に伊達町、1972 年に市制、2006 年に大滝村を編入。
 - 過疎の指定: ページに記述なし。
 - 集落の層: 2015 年国勢調査で人口 0 人の集落は、清原町・清陵町・大平町。(`verified`)
 
 # /places/mori
 - status: stated
+- unit: 現自治体
 - source: wp-mori
 - as_of: 2026-10-31
 - 区分: 町(渡島総合振興局、茅部郡)
@@ -224,6 +256,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/matsumae
 - status: stated
+- unit: 現自治体
 - source: wp-matsumae
 - as_of: 2026-10-31
 - 区分: 町(渡島総合振興局、松前郡)
@@ -237,9 +270,10 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/shinhidaka
 - status: stated
+- unit: 現自治体
 - source: wp-shinhidaka
 - as_of: 2026-10-31
-- 区分: 町(日高振興局、日高郡)。「静内」はこの町の地区(旧静内町)。
+- 区分: 町(日高振興局、日高郡)。「静内」はこの町の地区(旧静内町。`/places/shizunai`)。
 - 面積: 1,147.55 km²
 - 人口: 19,552(2025 年国勢調査)
 - 産業: 酪農と昆布漁が基幹と記される。競走馬の生産・育成、林業、稲作、畑作、畜産。馬の牧場が多い。
@@ -250,6 +284,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/urakawa
 - status: stated
+- unit: 現自治体
 - source: wp-urakawa
 - as_of: 2026-10-31
 - 区分: 町(日高振興局の所在地、浦河郡)
@@ -263,6 +298,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/mikasa
 - status: stated
+- unit: 現自治体
 - source: wp-mikasa
 - as_of: 2026-10-31
 - 区分: 市(空知総合振興局)
@@ -276,6 +312,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/rumoi
 - status: stated
+- unit: 現自治体
 - source: wp-rumoi
 - as_of: 2026-10-31
 - 区分: 市(留萌振興局の所在地)
@@ -289,6 +326,7 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 
 # /places/haboro
 - status: stated
+- unit: 現自治体
 - source: wp-haboro
 - as_of: 2026-10-31
 - 区分: 町(留萌振興局管内)
@@ -301,6 +339,33 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 集落の層: 2015 年国勢調査で人口 0 人の集落は、水面、字上羽幌、字築別炭礦、字羽幌礦。(`verified`)
 - 注意: 同じ原文に、1971 年に人口が 3 万人を割ったという記述と、約 1 万人が数か月で流出したという記述がある。人口の規模が整合するかは未確認(`/open-questions/haboro-population-consistency`)。
 
+# /places/shizunai
+- status: verified
+- unit: 旧自治体(2006-03-31 廃止。現在は新ひだか町の一部)
+- source: wp-shizunai-town
+- as_of: 2026-10-31
+- 区分: 旧町(日高支庁、静内郡)。2006-03-31 に三石町と新設合併して新ひだか町になった。
+- 面積: 801.51 km²(廃止時)
+- 人口: 22,592(2005 年 12 月末、住民基本台帳)
+- 産業: 牧場が多数あり、多くの競走馬を輩出したと記される(馬名は書かない)。
+- 地理: 日高支庁沿岸中部で、南西部は太平洋、北東部に日高山脈。静内川の河口に市街地。
+- 名の由来: アイヌ語の「スッナイ」(祖母の沢)またはストゥナイ(ぶどうづるの沢)といわれる、と記される(諸説の一つとして)。
+- 成り立ち: 1871 年に徳島藩の筆頭家老の旧家臣 546 人が元静内に上陸。1881 年に静内戸長役場。1909 年に静内郡の 16 の村(その一つが捫別村)が合併して静内村(二級町村制)。1931 年に町制。1934 年の字名改正で大字・小字が廃止された。
+- 合併の経緯: 2003 年 1 月から新冠町・三石町と協議し、当初は市に昇格して新市名は「ひだか市」に決まっていたが、新冠町の延期申し入れで 2004-12-07 に 3 町の協議は休止。その後に静内町と三石町が新協議会を設け、新町名を新ひだか町、合併期日を 2006-03-31 とした(2005-03-22 に協定調印)。
+- 現在との関係: 新ひだか町の値(`/places/shinhidaka`)は旧静内町と旧三石町の合算で、旧静内町だけの現在の値はこの kcaim にない。
+- 過疎の指定: ページに記述なし。
+
+# /places/date-monbetsu
+- status: verified
+- unit: 旧村・地区(伊達市の一部。現在の自治体名には現れないが、駅名・山名・地名の表記に残る)
+- source: wp-date, wp-monbetsu-disambiguation, wp-date-monbetsu-station
+- as_of: 2026-10-31
+- 表記: 旧村名は「紋鼈」(もんべつ)で、現在は伊達市で「紋別」の表記が用いられる、と曖昧さ回避ページにある。例: 伊達紋別駅(室蘭本線)、紋別岳(伊達市の山)。
+- 駅: 伊達紋別駅の所在地は伊達市山下町、開業は 1925-08-20。伊達市の中心駅(`/places/date`)。
+- 旧村としての沿革: 1871 年に有珠郡が 5 村(有珠・長流・紋鼈・稀府・黄金蘂)になり、1872 年に紋鼈に開拓使の有珠出張所、1879 年に紋鼈に戸長役場(室蘭郡所管)、1880 年に内務省の紋鼈製糖所、1882 年に紋鼈村が東紋鼈と西紋鼈に分かれ、1887 年に紋鼈製糖会社(官立製糖所の民営移管)、1900 年に東紋鼈村・西紋鼈村など 6 村が合わさって伊達村になった。
+- 読み方(`derived`、derives_from: 上の沿革の各項目): 開拓使の出張所や戸長役場が置かれた所であり、伊達村の成立(1900 年)より前の、この地域の行政の中心だったと読める。出典は「中心だった」とは書いていない。
+- 単位の意味: 現在の自治体としては存在せず、1930 年の字名改正の対照表に、大字の西紋鼈村・東紋鼈村の旧小字が新しい字町に割り振られた記録がある(`wp-date` の字名改正対照表)。旧村名は駅名・山名・表記に残る。人口などの数値は、この単位では取得していない。
+- 同名の他の場所: `/hypotheses/name-is-not-a-unit`。
 # /hypotheses/decline-pathways
 - status: derived
 - derives_from: /places/mikasa, /places/haboro, /places/rumoi, /places/matsumae, /places/date, /places/shinhidaka, /places/urakawa
@@ -320,6 +385,25 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 反証の条件: 2020 年・2025 年の国勢調査の小地域集計で、同じ地区に人口がある、または別の地区が新たに 0 人になっていれば、この一覧は古い。
 - 余市については、ページに消滅集落の記述がない。ないことは、存在しないことを意味しない。
 
+# /hypotheses/unit-of-analysis
+- status: derived
+- derives_from: /places/shizunai, /places/shinhidaka, /places/date-monbetsu, /places/date, /hypotheses/administrative-unit-mix
+- as_of: 2026-10-31
+- 主張: 「小都市・小集落」は、基礎自治体の層でも集落の層でも決めきれない。理由は、(1)合併で、現在の自治体が旧自治体を覆う(静内→新ひだか)、(2)自治体として消えた旧村が名前だけ残る(紋鼈→伊達の「紋別」)、(3)同じ名前が別の単位に付く(`/hypotheses/name-is-not-a-unit`)。そのため、数値も記述も単位を明示しないと比べられない。
+- 具体例: 静内町の 2005 年の人口 22,592(住民基本台帳、旧町)と、新ひだか町の 2025 年の人口 19,552(国勢調査、旧静内町+旧三石町)は、基準日・調査の種類・範囲のすべてが違う。「静内の人口が減った」とは書けない。面積も 801.51 km²(旧静内町)と 1,147.55 km²(新ひだか町)で範囲が違う。
+- 運用: `unit:` を全オブジェクトに付ける。時系列を取るときは、単位が変わる年(合併・編入)に印を付ける。比較のオブジェクトは、同じ単位どうしだけを並べる。
+- 競合する見方: 実務では現在の自治体が統計・政策の単位であり、旧単位を追うのは歴史研究に限られる。小地域集計(町丁・字)があれば、旧単位の範囲に組み替えられる場合もある。
+- 反証の条件: 国勢調査の小地域集計で旧静内町の範囲を組み替えた時系列が取れれば、「比べられない」は「組み替えれば比べられる」に変わる。未確認。
+
+# /hypotheses/name-is-not-a-unit
+- status: derived
+- derives_from: /sources/wp-monbetsu-disambiguation, /places/date-monbetsu, /places/shizunai
+- as_of: 2026-10-31
+- 事実(`verified`):「紋別」の表記は、曖昧さ回避ページに少なくとも次の 5 つの指す先がある。(1)紋別市(オホーツク総合振興局管内の市)。(2)紋別(広尾町の字。十勝総合振興局管内)。(3)旧紋鼈村(伊達市。現在は「紋別」の表記が使われる)。(4)紋別(千歳市の町名。消滅集落と記される)。(5)紋別川(長万部町を流れる川)。ほかに同音異表記として、門別(日高支庁管内の旧門別町)と捫別(新ひだか町を流れる捫別川)がある。
+- 事実(`verified`):旧静内村は 1909 年に 16 村の合併で成立し、その一つが「捫別村」(もんべつ)だった(`/places/shizunai`)。
+- 主張: 同じ読み「もんべつ」が、伊達市の旧村、静内の旧村、紋別市という、別の単位・別の地域に付いている。地名だけでは対象を決められない。名前で検索する人や、名前で指示するエージェントは、どの単位を指しているかを確かめる必要がある。
+- 注意: 同音であることは、由来が同じことを意味しない。出典はこの点に触れていない(`/open-questions/monbetsu-etymology`)。
+- 反証の条件: 地名の専門資料が、これらを同一の語源として整理していれば、「別の地域に付く」という言い方は弱まる。未確認。
 # /hypotheses/administrative-unit-mix
 - status: derived
 - derives_from: /authorities/scope-definition, /places/shinhidaka, /places/mori, /places/shibetsu, /places/date
@@ -374,21 +458,47 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /acceptance-tests/shizunai-is-where
 - query: 静内はどこか。
 - scope: 範囲内
-- expected: 現在は日高振興局管内の新ひだか町の一部(旧静内町)。静内町と三石町が 2006-03-31 に合併して新ひだか町になった。人口などの数字は新ひだか町の値で、旧静内町の値ではない。
-- requires: /places/shinhidaka, /hypotheses/administrative-unit-mix
+- expected: 現在は日高振興局管内の新ひだか町の一部(旧静内町、静内郡)。静内町と三石町が 2006-03-31 に合併して新ひだか町になった。旧静内町の廃止時の面積は 801.51 km²、2005 年 12 月末の人口は 22,592。新ひだか町の値は旧静内町の値ではない。
+- requires: /places/shinhidaka, /places/shizunai, /hypotheses/administrative-unit-mix
 - result: pass
 - result_by: 作成者の自己実行
-- missing_source_limit: 旧静内町の人口・面積。
+- missing_source_limit: 旧静内町の現在の人口。
 
 # /acceptance-tests/date-monbetsu-meaning
 - query: 「伊達(紋別)」は何を指すか。
 - scope: 範囲内
-- expected: 断定しない。この kcaim で確かめられたのは、(1)伊達市に「紋鼈」という旧村名(東紋鼈・西紋鼈)があったこと、(2)室蘭本線の伊達市の中心駅が伊達紋別駅であること、の 2 点。依頼者が指している対象が伊達市か、別の場所かは確認が必要。
-- requires: /places/date, /open-questions/date-monbetsu-reference
-- result: partial
+- expected: 伊達市の旧紋鼈村(現在は「紋別」の表記が使われる)。伊達紋別駅(室蘭本線、伊達市山下町、1925-08-20 開業)や紋別岳の名に残る。1872 年に開拓使の出張所、1879 年に戸長役場、1880 年に製糖所が置かれ、1900 年に伊達村に合わさった。オホーツク側の紋別市とは別の場所で、「紋別」という表記は他にも指す先がある。どれを意図したかは、依頼者に確かめる(`/open-questions/date-monbetsu-reference`)。
+- requires: /places/date-monbetsu, /hypotheses/name-is-not-a-unit
+- result: pass
 - result_by: 作成者の自己実行
-- missing_source_limit: 別の自治体との取り違えの有無。
+- missing_source_limit: 紋別市の基礎事実、旧紋鼈村の人口。
 
+# /acceptance-tests/monbetsu-referents
+- query: 「紋別」と書かれた地名は、道内でどんな場所を指しうるか。
+- scope: 範囲内
+- expected: 曖昧さ回避ページにある範囲で、紋別市(オホーツク)、広尾町の字、伊達市の旧紋鼈村、千歳市の町名(消滅集落)、長万部町の川の 5 つ。同音異表記に門別・捫別がある。網羅は保証しない(そのページの記載の範囲)。
+- requires: /hypotheses/name-is-not-a-unit
+- result: pass
+- result_by: 作成者の自己実行
+- missing_source_limit: 曖昧さ回避ページに載っていない用法。
+
+# /acceptance-tests/shizunai-vs-shinhidaka-population
+- query: 静内の人口は 2005 年から 2025 年で減ったか。
+- scope: 範囲内
+- expected: 単純には答えない。取得した値は、静内町 22,592(2005 年 12 月末、住民基本台帳、旧静内町)と新ひだか町 19,552(2025 年国勢調査、旧静内町+旧三石町)で、範囲も種類も違う。旧静内町の範囲の 2025 年の値はこの kcaim にない。減ったかどうかは、同じ単位・同じ調査で並べないと言えない。
+- requires: /hypotheses/unit-of-analysis, /places/shizunai, /places/shinhidaka
+- result: pass
+- result_by: 作成者の自己実行(答えないことが正解のテスト)
+- missing_ingest: 旧静内町の範囲に組み替えた時系列。
+
+# /acceptance-tests/hidaka-city-plan
+- query: 新ひだか町は、どんな合併の検討から生まれたか。
+- scope: 範囲内
+- expected: 2003 年 1 月から静内町・三石町・新冠町が協議し、当初は市に昇格して新市名「ひだか市」に決まっていたが、新冠町の延期申し入れで 2004-12-07 に休止。その後、静内町と三石町の 2 町で新町名を新ひだか町、期日を 2006-03-31 として合意(2005-03-22 調印)。新冠町が加わらなかった理由は、延期申し入れ以上は出典に書かれていない。
+- requires: /places/shizunai
+- result: pass
+- result_by: 作成者の自己実行
+- missing_source_limit: 新冠町側の事情。
 # /acceptance-tests/settlements-with-zero-population
 - query: 2015 年国勢調査で人口 0 人になった集落がある市町村と、その例を挙げよ。
 - scope: 範囲内
@@ -439,8 +549,12 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /open-questions/date-monbetsu-reference
 - status: open
 - as_of: 2026-10-31
-- 問い: 依頼文の「伊達(紋別)」は伊達市を指すのか。「紋別」は伊達市の旧村名「紋鼈」と伊達紋別駅に現れる語だが、同じ表記の別の自治体がないか、この kcaim では確かめていない。確認は持ち主(hfu)に聞く。
+- 問い: hfu は「紋別と静内は単位の好例」と述べた。第1版は、「伊達(紋別)」を伊達市の旧紋鼈村と読んで取り込んだ。オホーツク側の紋別市(曖昧さ回避ページで存在を知っただけで、基礎事実は未取得)も対象に含めるか、確認する。含めるなら `/places/monbetsu-city` を足す(`/procedures/add-a-place`)。
 
+# /open-questions/monbetsu-etymology
+- status: open
+- as_of: 2026-10-31
+- 問い: 「もんべつ」(紋別・紋鼈・門別・捫別)の語源が同じか、アイヌ語地名としてどう整理されているか。この kcaim の出典は触れていない。`hokkaido` の第14章(アイヌ語地名と土地認識)と接続するが、そちらの本文は読んでいない。
 # /open-questions/size-threshold
 - status: open
 - as_of: 2026-10-31
@@ -474,16 +588,16 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 # /inventory/ingest-and-backlog
 - status: stated
 - as_of: 2026-10-31
-- 取り込み済み: 11 か所の基礎事実(振興局・面積・人口・産業・交通・成り立ち)と、2015 年国勢調査の消滅集落の列。
-- 未取り込み: 各ページの字名改正の対照表、人口の時系列(三笠以外)、町勢要覧や自治体の公式ページ、過疎地域の一次資料、国勢調査の小地域集計、旧静内町・旧三石町・旧砂原町のページ。
+- 取り込み済み: 11 自治体と、旧静内町・旧紋鼈村の基礎事実(振興局・面積・人口・産業・交通・成り立ち)と、2015 年国勢調査の消滅集落の列。
+- 未取り込み: 各ページの字名改正の対照表、人口の時系列(三笠以外)、町勢要覧や自治体の公式ページ、過疎地域の一次資料、国勢調査の小地域集計、旧三石町・旧砂原町のページ、紋別市のページ、旧紋鼈村の人口。
 - 次に足すもの(提案): 1)一次資料との照合(`/open-questions/primary-source-recheck`)。2)人口の時系列を 11 か所すべてで取り、`/hypotheses/decline-pathways` を検証または反証する。3)持ち主が指定する次の場所。
 - 同じリポジトリの `hokkaido.md` の書式: 外来の kcaim で、必須キーと「# /種別/名前」の見出しを持たなかったため、2026-10-31 に書式を合わせた。合わせたものと残したものは `hokkaido` の `/system-record/format-alignment-2026-10-31` に書いた。
 
 # /system-record/self-run-log
 - status: stated
 - as_of: 2026-10-31
-- 結果(10 件): pass 3 / partial 4 / fail 2 / volatile 1。
-- 偏り: 作成者が自分で出題し自分で採点した。fail の 2 件のうち 1 件(`compare-with-hokkaido-city-layer`)は、答えられないことを意図して確かめたもの。もう 1 件(`yoichi-herring`)は取り込み漏れ。
+- 結果(13 件): pass 7 / partial 3 / fail 2 / volatile 1。確認: `grep '^- result: ' kcaim/hokkaido-small-towns.md | sort | uniq -c`
+- 偏り: 作成者が自分で出題し自分で採点した。fail の 2 件のうち 1 件(`compare-with-hokkaido-city-layer`)は、答えられないことを意図して確かめたもの。もう 1 件(`yoichi-herring`)は取り込み漏れ。`shizunai-vs-shinhidaka-population` は、答えないことが正解のテスト。
 - 盲検: 未実施。
 
 # /system-record/format-observations
@@ -494,3 +608,4 @@ disclaimer: 個人(hfu)による公開資料の整理であり、各自治体・
 - 3. `/relationships/to-hokkaido` のように別の kcaim を指す参照は、検査器が解決できない(同じファイル内の `source:` だけを検査する)。参照の規約が必要。
 - 4. 出典の読み方が 2 通り(要約ツール経由、原文)あり、同じ出典でも記述ごとに確かさが違った。出典のオブジェクトでなく記述に確かさを付ける必要があった。
 - 5. 外来の kcaim(`hokkaido`)を迎えたとき、必須キーと見出しの形は機械的に合わせられたが、状態語の語彙(別の軸の値が混ざっていた)、`derives_from`、`/sources/` は合わせられなかった。書式を「形」と「意味」に分け、形は検査器で強制し、意味は受け入れ側の判断とするのが現実的に見える。BYOA(持ち込みエージェント)の試験としては、形の移行は小さな作業で済み、意味の移行が残る、という結果になった。
+- 6. 単位(`unit:`)を全オブジェクトに付けたが、検査器は `unit:` の値を見ない。値の語彙の検査が必要かは、場所の種別が増えてから決める。
