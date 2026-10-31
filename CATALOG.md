@@ -6,6 +6,8 @@
 
 | id | title | tier | as_of | scope | license | tests | size |
 |---|---|---|---|---|---|---|---|
+| [hokkaido-small-towns](kcaim/hokkaido-small-towns.md) | 北海道の小都市・小集落の kcaim(稚内・根室・網走より小さな層) | best-effort | 2026-10-31 | 北海道の、稚内・根室・網走の層よりさらに小さな市町村と、その中の集落について、人口・産業・交通・成り立ちの事実と、比較のための解釈を、出典つきで分けて答える。第1版は島牧・余市・士別・伊達・森・松前・静内(現・新ひだか町)・浦河・三笠・留萌・羽幌の 11 か所。 | CC0-1.0 | pass 3/partial 4/fail 2/volatile 1 | 40,023 B / 20,789 字 |
+| [hokkaido](kcaim/hokkaido.md) | KCAIM Hokkaido | best-effort | 2026-10-31 | 北海道の自然・歴史・社会・文化・地域構造を、地質・海域・流域、先住民族の地域知、国家と制度、資源・交通・エネルギー、共同体と大学、都市と地域誌、文学・映像・科学館、宇宙と未来倫理の相互作用として、公開できる出典に基づいて答える。道内の小都市・小集落は hokkaido-small-towns が受け持つ。 | CC0-1.0 | pass 0/partial 0/fail 0/volatile 0 | 247,637 B / 106,073 字 |
 | [ipa-josh](kcaim/ipa-josh.md) | IPA Japan Open Source Hub の公開資料に基づく OSS 導入・参加・OSPO 立ち上げの kcaim | maintained | 2026-10-30 | IPA の Japan Open Source Hub と、そこに掲載された公開資料に基づいて、OSS の導入・参加・組織づくり(特に OSPO の立ち上げ)に関する問いに答える。 | CC0-1.0 | pass 13/partial 7/fail 1/volatile 3 | 140,822 B / 77,710 字 |
 
 ## 外部の kcaim
