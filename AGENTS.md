@@ -7,9 +7,9 @@ AI エージェント向けの案内です。
 1. [README.md](README.md)
 2. [DECISIONS.md](DECISIONS.md)
 
-## kcaim の追加手順
+## miso(旧称 kcaim)の追加手順
 
-1. `kcaim/<id>.md` を作る。id は `^[a-z0-9][a-z0-9-]*$`、ファイル名と一致させる。先頭に front matter(必須キーは `scripts/check_universe.py` の `REQUIRED` を参照)。
+1. `kcaim/<id>.md` を作る(ディレクトリ名とキー `kcaim_format` は改称前のまま。`DECISIONS.md` の D-014)。id は `^[a-z0-9][a-z0-9-]*$`、ファイル名と一致させる。先頭に front matter(必須キーは `scripts/check_universe.py` の `REQUIRED` を参照)。
 2. 本文は、知識オブジェクト1つにつき第1レベル見出し `# /<種別>/<slug>` を1つ立てる。
 3. `python3 scripts/check_universe.py` が ERROR なしで通ることを確認する。
 4. `python3 scripts/build_catalog.py` で `CATALOG.md` を再生成する。
