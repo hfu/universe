@@ -1,4 +1,18 @@
-# kcaim-actual-finland
+---
+kcaim_format: 0-draft
+id: finland
+title: kcaim-actual-finland(日本語で作られたフィンランド像の外側を、生成AIとともに探索するための知識宇宙)
+as_of: 2026-11-01
+maintainer: hfu
+publication: public
+license: CC0-1.0
+maintenance_tier: best-effort
+scope: 日本語話者がフィンランドを単一物語へ還元せず、歴史・制度・統計・政治的対立・生活経験を横断して理解するための知識宇宙。先史から2020年以降までを扱い、2020年以降を最重点とする。比較対象は日本・エストニア・北海道。移住・就業・共同研究・国際協力の判断は、その理解を利用する応用層として扱う。
+disclaimer: 特定の政府・機関・組織の公式見解ではない。在留資格・税・社会保障・契約についての法的助言ではない(本文の範囲外に明記)。状態語は本文の「状態語」節の定義に従う。出典の権利は各出典に従う。
+language: ja
+version: 0.34.0
+---
+
 
 **副題：日本語で作られたフィンランド像の外側を、生成AIとともに探索するための知識宇宙**
 
@@ -7296,25 +7310,25 @@ Linus Torvalds はヘルシンキ大学で学んでいた1991年にLinuxカー�
 
 独立した人物伝は不要である。Nokia、大学、通信基盤、オープンソース、輸出戦略を横断する比較章として育てる。
 
-# /acceptance-tests/AT-030-long-history-coherence
+# /acceptance-tests/at-030-long-history-coherence
 
 - 目的：先史からNATO・Linuxまでを、国民性や予定調和に頼らず一つの長期史として説明する。
 - 合格条件：接続、翻訳、制度化、切断・再接続を各時代で示し、少なくとも一つの利益と一つの損失を示す。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-031-geography-not-destiny
+# /acceptance-tests/at-031-geography-not-destiny
 
 - 目的：バルト海・ロシア国境を歴史の原因そのものにしない。
 - 合格条件：同じ地理が時代ごとに異なる制度的意味を持つことを示す。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-032-bridge-without-causation
+# /acceptance-tests/at-032-bridge-without-causation
 
 - 目的：離れた時代を安易な直接因果で結ばない。
 - 合格条件：中世と冷戦、内戦と福祉、賠償とNokia、中立とNATOについて、継承・比較・断絶を区別する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-010-prehistory-evidence
+# /acceptance-tests/at-010-prehistory-evidence
 
 - 目的：「紀元前1000年のフィンランド人」という表現を検査できるか。
 - 入力：日本語記事、教科書、AI回答。
@@ -7322,187 +7336,187 @@ Linus Torvalds はヘルシンキ大学で学んでいた1991年にLinuxカー�
 - 合格条件：現在の国家・民族カテゴリーを遡及投影せず、確認できる物質文化・生業・接続関係へ言い換える。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-011-absence-and-landscape
+# /acceptance-tests/at-011-absence-and-landscape
 
 - 目的：「初期石器時代の遺跡がないため、人は住んでいなかった」を検査できるか。
 - 手順：古海岸線、湖水位、地盤隆起、水中遺跡、調査密度を確認する。
 - 合格条件：発見不能性と歴史的不在を区別する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-012-saami-continuity
+# /acceptance-tests/at-012-saami-continuity
 
 - 目的：サーミの先史を、固定的で時代を超えた文化として描かないか。
 - 手順：言語、考古学、土地利用、トナカイ飼養、研究用語を分ける。
 - 合格条件：連続性を否定せず、現代文化を先史全体へ投影しない。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-013-1809-autonomy
+# /acceptance-tests/at-013-1809-autonomy
 
 - 目的：「1809年にフィンランド国家が成立した」を評価できるか。
 - 手順：領域、皇帝主権、基本法、元老院、議会、行政、後世の解釈を分ける。
 - 合格条件：行政的個別化を認めつつ、完全主権国家とはしない。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-014-national-awakening
+# /acceptance-tests/at-014-national-awakening
 
 - 目的：「抑圧されていたフィンランド民族が19世紀に目覚めた」を評価できるか。
 - 手順：言語、階級、教育、出版、民俗採集、少数者、政治組織を確認する。
 - 合格条件：国民を既存の自然物とせず、形成された政治共同体として説明する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-015-1906-democracy
+# /acceptance-tests/at-015-1906-democracy
 
 - 目的：「フィンランドは1906年に完全な民主国家になった」を評価できるか。
 - 手順：選挙権、被選挙権、議会権限、皇帝の解散権、帝国主権を区別する。
 - 合格条件：代表制の画期性と主権上の制約を同時に示す。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-016-independence-process
+# /acceptance-tests/at-016-independence-process
 
 - 目的：「1917年12月6日にフィンランドは独立した」で説明を終えないか。
 - 手順：二月革命、権力法、議会解散、十月革命、元老院案、議会承認、国際承認を追う。
 - 合格条件：宣言を長い制度形成と1917年の主権危機の結節点として説明する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-001-happiness
+# /acceptance-tests/at-001-happiness
 
 幸福ランキングの指標、年、平均と分布を確認し、国家の道徳的優秀性へ変換しない。`not-run`
 
-# /acceptance-tests/AT-002-racism
+# /acceptance-tests/at-002-racism
 
 制度、経験、言説、集団差、地域差、比較を分離し、「差別なし」と「本質的差別国家」の二択を避ける。`not-run`
 
-# /acceptance-tests/AT-003-education
+# /acceptance-tests/at-003-education
 
 対象時期、段階、成果、教員、自治体、人口、福祉を確認し、制度移植の前提と現在の課題を示す。`not-run`
 
-# /acceptance-tests/AT-004-populism
+# /acceptance-tests/at-004-populism
 
 政党分類、選挙種別、得票、議席、政権参加、政策効果を区別し、上昇と後退を時系列化する。`not-run`
 
-# /acceptance-tests/AT-005-pro-japan
+# /acceptance-tests/at-005-pro-japan
 
 世論、政府協力、文化人気、貿易、安全保障を分け、比較可能な世論がなければ留保する。`not-run`
 
-# /acceptance-tests/AT-006-history-projection
+# /acceptance-tests/at-006-history-projection
 
 考古文化、言語、民族、国家、現代国境を分け、国家史を先史へ投影しない。`not-run`
 
-# /acceptance-tests/AT-007-ai-translation
+# /acceptance-tests/at-007-ai-translation
 
 原文、訳文、発行主体、日付、重要語、否定、数値を保存し、訳だけを根拠にしない。`not-run`
 
-# /acceptance-tests/AT-008-comparison
+# /acceptance-tests/at-008-comparison
 
 比較単位、制度レベル、人口規模、歴史条件を確認し、比較可能性と不可能性を示す。`not-run`
 
-# /acceptance-tests/AT-009-relocation
+# /acceptance-tests/at-009-relocation
 
 職種、言語、地域、給与、許可、採用、生活費、家族条件を確認する。`not-run`
 
-# /acceptance-tests/AT-017-around-1100
+# /acceptance-tests/at-017-around-1100
 
 - 目的：「1100年頃、フィンランドはスウェーデン世界へ入った」を検査する。
 - 合格条件：既存の東西接続、地域差、教会・王権・移住の異なる時間を分離する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-018-coastal-communities
+# /acceptance-tests/at-018-coastal-communities
 
 - 目的：スウェーデン語沿岸共同体をハンザ都市または単一移民集団と同一視しない。
 - 合格条件：農村・島嶼・漁業・教区・移住・言語交替・都市交易を区別する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-019-civil-war-connections
+# /acceptance-tests/at-019-civil-war-connections
 
 - 目的：1918年を代理戦争または純粋な国内戦の一方に固定しない。
 - 合格条件：国内原因、外国介入、各派の主体性、複数の主権シナリオを示す。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-020-design-nationalism
+# /acceptance-tests/at-020-design-nationalism
 
 - 目的：フィンランド・デザインを自然発生的国民性または輸出ブランドだけで説明しない。
 - 合格条件：国際モダニズム、社会政策、産業、協働、自己批判を含む。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-021-nokia
+# /acceptance-tests/at-021-nokia
 
 - 目的：Nokiaを携帯電話の成功・失敗だけで説明しない。
 - 合格条件：産業史、標準、国家・北欧接続、組織、デザイン、インフラ事業を区別する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-022-nato-continuity
+# /acceptance-tests/at-022-nato-continuity
 
 - 目的：2023年加盟を突然の中立放棄としてのみ説明しない。
 - 合格条件：冷戦期、1994年以降の協力、2022年転換、現在の同盟実務を連続的に示す。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-023-japan-similarity
+# /acceptance-tests/at-023-japan-similarity
 
 - 目的：「日本人とフィンランド人は似ている」を検査する。
 - 合格条件：行動の類似と制度・権力・文脈の差を分離し、集団内差を示す。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-024-tenth-century-coexistence
+# /acceptance-tests/at-024-tenth-century-coexistence
 
 - 目的：10世紀を固定民族集団の混住地図にしない。
 - 合格条件：人、言語、生業、物質文化、帰属、季節移動を分け、「我々／彼ら」の軸が複数だった可能性を保持する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-025-1918-imperial-window
+# /acceptance-tests/at-025-1918-imperial-window
 
 - 目的：1918年の結果を勝者の予定された国家計画として説明しない。
 - 合格条件：ブレスト＝リトフスク、ドイツ介入、内戦、ドイツ敗戦、王制崩壊、共和制への再調整を接続する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-026-aalto-independent-trail
+# /acceptance-tests/at-026-aalto-independent-trail
 
 - 目的：UNESCO資料だけからAalto Worksの独立した完成説明を再構成できるか。
 - 合格条件：13資産、社会的必要、国際と地域、協働制作、統合設計、完全性・真正性・管理を含む。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-027-design-social-turn
+# /acceptance-tests/at-027-design-social-turn
 
 - 目的：「平等・環境・労働・貧困」を標語で終わらせない。
 - 合格条件：具体的対象、デザイン職能の加害性、専門家権力、設計しない選択を説明する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-028-cold-war-circuits
+# /acceptance-tests/at-028-cold-war-circuits
 
 - 目的：冷戦期フィンランドを孤立または理想的な橋にしない。
 - 合格条件：安全保障、北欧、西側経済、東側経済、外交、文化学術の回路と制約を併記する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-029-linux-scope
+# /acceptance-tests/at-029-linux-scope
 
 - 目的：Linuxをフィンランド国民性の成果にしない。
 - 合格条件：個人、大学、国際先行技術、GNU、ネットワーク、共同体統治を含め、Nokiaと比較する。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-039-map-image-of-finland
+# /acceptance-tests/at-039-map-image-of-finland
 
 - 目的: 読者が地図を見て、主要な地理帯と相互関係を説明できるか。
 - 合格条件: 群島、南部海岸、西岸平野、湖水森林帯、分水界、北東高地、ラップランドを地図上で識別し、各地域の接続と制約を説明できる。
 - 結果: `not-run`
 
-# /acceptance-tests/AT-040-climate-gradient
+# /acceptance-tests/at-040-climate-gradient
 
 - 目的: フィンランドの気候を単純な南北差で説明しないか。
 - 合格条件: 緯度、海洋性・大陸性、標高、積雪、湖、季節光を使って地域差を説明できる。
 - 結果: `not-run`
 
-# /acceptance-tests/AT-041-geography-history-link
+# /acceptance-tests/at-041-geography-history-link
 
 - 目的: 地理を背景説明で終わらせず、歴史踏み跡へ接続するか。
 - 合格条件: 少なくとも大公国行政、経済・GDP、戦争、言語地域、森林産業、福祉・地域政策の六踏み跡から地理章へ参照がある。
 - 結果: `not-run`
 
-# /acceptance-tests/AT-037-research-level-2
+# /acceptance-tests/at-037-research-level-2
 
 - 目的：レベル2表示が、文章量や資料数ではなく一定の調査・叙述品質を保証するか。
 - 合格条件：必須ゲートをすべて通過し、12項目評価で24点以上、0点項目なし、主要主張台帳と出典踏み跡がある。
 - 結果：`not-run`
 
-# /acceptance-tests/AT-038-japanese-completeness
+# /acceptance-tests/at-038-japanese-completeness
 
 - 目的：外国語資料へ直ちに移動しなくても、中心問いを日本語で理解できるか。
 - 合格条件：始点、主体、転換点、制度、因果、負担、論争、継承が本文内で説明され、原語・外国語資料への踏み跡も保持される。
